@@ -1,13 +1,31 @@
-import { Suspense } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useGLTF } from '@react-three/drei';
+import { useThree } from '@react-three/fiber';
+import { KTX2Loader } from 'three-stdlib';
 import type { CarDefinition } from '../../../entities/car/types';
+
+const BASIS_TRANSCODER_PATH = '/basis/';
+type UseGLTFExtendLoader = NonNullable<Parameters<typeof useGLTF>[3]>;
 
 interface CarModelProps {
   car: CarDefinition;
 }
 
 function LoadedCar({ car }: CarModelProps) {
-  const gltf = useGLTF(car.modelPath);
+  const renderer = useThree((state) => state.gl);
+  const ktx2Loader = useMemo(
+    () => new KTX2Loader().setTranscoderPath(BASIS_TRANSCODER_PATH).detectSupport(renderer),
+    [renderer],
+  );
+  const extendLoader = useCallback<UseGLTFExtendLoader>(
+    (loader) => {
+      loader.setKTX2Loader(ktx2Loader);
+    },
+    [ktx2Loader],
+  );
+
+  // Drei's third useGLTF argument explicitly enables its MeshoptDecoder.
+  const gltf = useGLTF(car.modelPath, true, true, extendLoader);
 
   return (
     <primitive
@@ -20,11 +38,5 @@ function LoadedCar({ car }: CarModelProps) {
 }
 
 export function CarModel({ car }: CarModelProps) {
-  return (
-    <Suspense fallback={null}>
-      <LoadedCar car={car} />
-    </Suspense>
-  );
+  return <LoadedCar car={car} />;
 }
-
-useGLTF.preload('/models/f1_2026_sf26.glb');

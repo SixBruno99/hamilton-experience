@@ -2,18 +2,16 @@ import type { CarDefinition } from './types';
 
 /**
  * Single source of truth for the car collection.
- * Verify the model's actual season/team before publishing this metadata.
  */
 export const carCatalog: CarDefinition[] = [
   {
     id: 'hamilton-car-model',
-    name: 'Ferrari — modelo a identificar',
+    name: 'Ferrari SF-26',
     season: 2026,
     team: 'Ferrari',
     driver: 'Lewis Hamilton',
-    modelPath: '/models/f1_2026_sf26.glbb',
-    description:
-      'Modelo 3D inicial da coleção. Confirme a identidade exata do carro e ajuste o nome do arquivo antes da publicação.',
+    modelPath: '/models/f1_2026_sf26_quality.glb',
+    description: 'Carro da Ferrari para a temporada 2026, associado a Lewis Hamilton.',
     accentColor: '#d71920',
     presentation: {
       scale: 1,

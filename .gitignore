@@ -5,3 +5,6 @@ dist
 .env
 .env.*
 !.env.example
+
+# Unused intermediate variant; retained locally for comparison.
+/public/models/f1_2026_sf26_optimized.glb

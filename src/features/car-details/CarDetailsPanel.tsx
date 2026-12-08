@@ -20,9 +20,6 @@ export function CarDetailsPanel({ car, onClose }: CarDetailsPanelProps) {
         <div><dt>EQUIPE</dt><dd>{car.team}</dd></div>
         <div><dt>TEMPORADA</dt><dd>{car.season}</dd></div>
       </dl>
-      <p className="license-note">
-        Dados de identificação provisórios. Confirme o modelo e as informações antes de publicar.
-      </p>
     </aside>
   );
 }

@@ -1,5 +1,5 @@
 import { AlertTriangle, RotateCcw } from 'lucide-react';
-import { Suspense, useState } from 'react';
+import { useState } from 'react';
 import { ShowroomScene } from './scene/ShowroomScene';
 import { ShowroomHeader } from './components/ShowroomHeader';
 import { useShowroomFacade } from './hooks/useShowroomFacade';
@@ -15,11 +15,7 @@ export function ShowroomPage() {
 
   return (
     <main className="showroom-page">
-      <div className="scene-layer">
-        <Suspense fallback={<div className="loading-state">CARREGANDO EXPERIÊNCIA 3D...</div>}>
-          <ShowroomScene car={selectedCar} />
-        </Suspense>
-      </div>
+      <ShowroomScene car={selectedCar} />
 
       <ShowroomHeader car={selectedCar} onDetails={openDetails} />
 
@@ -41,9 +37,9 @@ export function ShowroomPage() {
         </div>
       </div>
 
-      <div className="model-warning">
-        <AlertTriangle size={14} />
-        <span>Modelo e identificação ainda em validação</span>
+      <div className="model-warning" role="note">
+        <AlertTriangle size={14} aria-hidden="true" />
+        <span>O GLB ainda contém nomes internos de materiais SF25</span>
       </div>
 
       {isDetailsOpen && <CarDetailsPanel car={selectedCar} onClose={closeDetails} />}

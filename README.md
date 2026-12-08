@@ -11,15 +11,17 @@ Experiência web 3D dedicada à carreira de Lewis Hamilton. O projeto começa co
 - GSAP para animações de interface/câmera
 - ESLint + Prettier
 
-## Requisito do modelo 3D
+## Modelo 3D
 
-O app espera encontrar o modelo em:
+O Ferrari SF-26 da temporada 2026 usado pelo catálogo está em:
 
-`public/models/f1_2026_sf26.glb`
+`public/models/f1_2026_sf26_quality.glb`
 
-Você mencionou que o arquivo encontrado representa um carro de 2026, embora esteja nomeado `f1_2026_sf26.glb`. O projeto mantém esse caminho para aproveitar sua estrutura atual, mas recomendamos renomear o arquivo e atualizar `src/entities/car/catalog.ts` para refletir o modelo real. Não apresente um carro de 2026 como SF-25/2025.
+O arquivo original permanece preservado em `public/models/f1_2026_sf26.glb`. A origem, o autor e a licença ainda precisam ser confirmados em `ASSET_CREDITS.md`.
 
-O arquivo GLB não está incluído neste pacote. Copie seu arquivo para `public/models/`.
+O modelo ativo usa `EXT_meshopt_compression` e texturas KTX2/Basis. Os arquivos do transcoder Basis ficam em `public/basis/` e fazem parte dos recursos necessários para servir o projeto.
+
+Alguns nomes internos dos materiais ainda usam o prefixo `sf25`; o GLB foi preservado sem alterações.
 
 ## Como executar
 
